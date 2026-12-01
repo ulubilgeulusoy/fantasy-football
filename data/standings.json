@@ -8,7 +8,7 @@
   "playoffTeams": 6,
   "doubleCountWeek": 12,
   "waiverType": "FAAB remaining",
-  "updatedAt": "2026-12-01T20:31:25.064Z",
+  "updatedAt": "2026-12-01T20:40:28.347Z",
   "standings": [
     {
       "rank": 1,
@@ -181,15 +181,15 @@
   ],
   "brackets": [
     {
-      "name": "Championship bracket",
+      "name": "Custom-seeded championship bracket",
       "games": [
         {
-          "id": 1,
+          "id": "quarter-1",
           "round": 1,
           "team1": {
-            "rosterId": 9,
-            "seed": 4,
-            "team": "apanders"
+            "rosterId": 4,
+            "seed": 3,
+            "team": "Freeze-Dried Fullbacks"
           },
           "team2": {
             "rosterId": 10,
@@ -201,24 +201,24 @@
           "team2From": null
         },
         {
-          "id": 2,
+          "id": "quarter-2",
           "round": 1,
           "team1": {
+            "rosterId": 9,
+            "seed": 4,
+            "team": "apanders"
+          },
+          "team2": {
             "rosterId": 12,
             "seed": 5,
             "team": "erin24"
-          },
-          "team2": {
-            "rosterId": 3,
-            "seed": 2,
-            "team": "let Maye Cook"
           },
           "winner": null,
           "team1From": null,
           "team2From": null
         },
         {
-          "id": 3,
+          "id": "semi-1",
           "round": 2,
           "team1": {
             "rosterId": 1,
@@ -229,169 +229,35 @@
           "winner": null,
           "team1From": null,
           "team2From": {
-            "w": 1
+            "w": "quarter-2"
           }
         },
         {
-          "id": 4,
+          "id": "semi-2",
           "round": 2,
           "team1": {
-            "rosterId": 4,
-            "seed": 3,
-            "team": "Freeze-Dried Fullbacks"
+            "rosterId": 3,
+            "seed": 2,
+            "team": "let Maye Cook"
           },
           "team2": null,
           "winner": null,
           "team1From": null,
           "team2From": {
-            "w": 2
+            "w": "quarter-1"
           }
         },
         {
-          "id": 5,
-          "round": 2,
-          "team1": null,
-          "team2": null,
-          "winner": null,
-          "team1From": {
-            "l": 1
-          },
-          "team2From": {
-            "l": 2
-          }
-        },
-        {
-          "id": 6,
+          "id": "final",
           "round": 3,
           "team1": null,
           "team2": null,
           "winner": null,
           "team1From": {
-            "w": 3
+            "w": "semi-1"
           },
           "team2From": {
-            "w": 4
-          }
-        },
-        {
-          "id": 7,
-          "round": 3,
-          "team1": null,
-          "team2": null,
-          "winner": null,
-          "team1From": {
-            "l": 3
-          },
-          "team2From": {
-            "l": 4
-          }
-        }
-      ]
-    },
-    {
-      "name": "Consolation bracket",
-      "games": [
-        {
-          "id": 1,
-          "round": 1,
-          "team1": {
-            "rosterId": 2,
-            "seed": 10,
-            "team": "New Europe Unionists"
-          },
-          "team2": {
-            "rosterId": 6,
-            "seed": 9,
-            "team": "Caprica Cylons"
-          },
-          "winner": null,
-          "team1From": null,
-          "team2From": null
-        },
-        {
-          "id": 2,
-          "round": 1,
-          "team1": {
-            "rosterId": 8,
-            "seed": 7,
-            "team": "Project Hail Mary"
-          },
-          "team2": {
-            "rosterId": 5,
-            "seed": 11,
-            "team": "torinclark"
-          },
-          "winner": null,
-          "team1From": null,
-          "team2From": null
-        },
-        {
-          "id": 3,
-          "round": 2,
-          "team1": {
-            "rosterId": 7,
-            "seed": 8,
-            "team": "Cheyenne Mtn Stargaters"
-          },
-          "team2": null,
-          "winner": null,
-          "team1From": null,
-          "team2From": {
-            "w": 1
-          }
-        },
-        {
-          "id": 4,
-          "round": 2,
-          "team1": {
-            "rosterId": 11,
-            "seed": 12,
-            "team": "TUTEN my own horn"
-          },
-          "team2": null,
-          "winner": null,
-          "team1From": null,
-          "team2From": {
-            "w": 2
-          }
-        },
-        {
-          "id": 5,
-          "round": 2,
-          "team1": null,
-          "team2": null,
-          "winner": null,
-          "team1From": {
-            "l": 1
-          },
-          "team2From": {
-            "l": 2
-          }
-        },
-        {
-          "id": 6,
-          "round": 3,
-          "team1": null,
-          "team2": null,
-          "winner": null,
-          "team1From": {
-            "w": 3
-          },
-          "team2From": {
-            "w": 4
-          }
-        },
-        {
-          "id": 7,
-          "round": 3,
-          "team1": null,
-          "team2": null,
-          "winner": null,
-          "team1From": {
-            "l": 3
-          },
-          "team2From": {
-            "l": 4
+            "w": "semi-2"
           }
         }
       ]
