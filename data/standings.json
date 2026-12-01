@@ -1,4 +1,144 @@
 {
   "leagueId": "1389751536288026624",
-  "status": "Standings will appear after the first GitHub Actions update."
+  "leagueName": "Bioastronautics 2025/2026",
+  "season": "2026",
+  "seasonType": "regular",
+  "currentWeek": 12,
+  "regularSeasonWeeks": 14,
+  "doubleCountWeek": 12,
+  "updatedAt": "2026-12-01T20:17:56.080Z",
+  "standings": [
+    {
+      "rank": 1,
+      "rosterId": 1,
+      "team": "Full Stack",
+      "manager": "Ulubilge",
+      "wins": 10,
+      "losses": 3,
+      "ties": 0,
+      "pointsFor": 1515.04,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 2,
+      "rosterId": 3,
+      "team": "let Maye Cook",
+      "manager": "nikkirote",
+      "wins": 9,
+      "losses": 4,
+      "ties": 0,
+      "pointsFor": 1546.66,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 3,
+      "rosterId": 4,
+      "team": "Freeze-Dried Fullbacks",
+      "manager": "greavesb",
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "pointsFor": 1586.96,
+      "week12Adjustment": "Week 12 loss counted twice"
+    },
+    {
+      "rank": 4,
+      "rosterId": 9,
+      "team": "apanders",
+      "manager": "apanders",
+      "wins": 8,
+      "losses": 5,
+      "ties": 0,
+      "pointsFor": 1453.3,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 5,
+      "rosterId": 12,
+      "team": "erin24",
+      "manager": "erin24",
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "pointsFor": 1404.6,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 6,
+      "rosterId": 10,
+      "team": "The eagles have landed",
+      "manager": "vickitoria",
+      "wins": 7,
+      "losses": 6,
+      "ties": 0,
+      "pointsFor": 1301.36,
+      "week12Adjustment": "Week 12 loss counted twice"
+    },
+    {
+      "rank": 7,
+      "rosterId": 8,
+      "team": "Project Hail Mary",
+      "manager": "AaronAllred",
+      "wins": 6,
+      "losses": 7,
+      "ties": 0,
+      "pointsFor": 1344.36,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 8,
+      "rosterId": 7,
+      "team": "Cheyenne Mtn Stargaters",
+      "manager": "jakekintz",
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pointsFor": 1346.34,
+      "week12Adjustment": "Week 12 win counted twice"
+    },
+    {
+      "rank": 9,
+      "rosterId": 6,
+      "team": "Caprica Cylons",
+      "manager": "carolineaustin22",
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pointsFor": 1331.84,
+      "week12Adjustment": "Week 12 loss counted twice"
+    },
+    {
+      "rank": 10,
+      "rosterId": 2,
+      "team": "New Europe Unionists",
+      "manager": "pakepi",
+      "wins": 5,
+      "losses": 8,
+      "ties": 0,
+      "pointsFor": 1311.04,
+      "week12Adjustment": "Week 12 loss counted twice"
+    },
+    {
+      "rank": 11,
+      "rosterId": 5,
+      "team": "torinclark",
+      "manager": "torinclark",
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "pointsFor": 1363.3,
+      "week12Adjustment": "Week 12 loss counted twice"
+    },
+    {
+      "rank": 12,
+      "rosterId": 11,
+      "team": "TUTEN my own horn",
+      "manager": "sale1393",
+      "wins": 4,
+      "losses": 9,
+      "ties": 0,
+      "pointsFor": 1348.88,
+      "week12Adjustment": "Week 12 loss counted twice"
+    }
+  ]
 }
