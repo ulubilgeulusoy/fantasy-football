@@ -16,16 +16,17 @@
       </header>
       <section class="card" aria-labelledby="table-title">
         <div class="table-heading">
-          <h2 id="table-title">Standings</h2>
-          <p id="updated" aria-live="polite">Loading standings…</p>
+          <div><h2 id="table-title">Standings</h2><p id="playoff-summary" class="subheading"></p></div>
+          <p id="updated" aria-live="polite">Loading standings...</p>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Manager</th><th scope="col">Record</th><th scope="col">PF</th><th scope="col">Week 12</th></tr></thead>
-            <tbody id="standings"><tr><td colspan="6">Loading…</td></tr></tbody>
+            <thead><tr><th>Rank</th><th>Team</th><th>Manager</th><th>Record</th><th>PF</th><th>Max PF</th><th>PA</th><th id="waiver-heading">Waiver</th><th>Playoffs</th></tr></thead>
+            <tbody id="standings"><tr><td colspan="9">Loading...</td></tr></tbody>
           </table>
         </div>
       </section>
+      <section id="brackets" class="brackets" aria-label="Playoff brackets"></section>
     </main>
     <script src="app.js"></script>
   </body>
