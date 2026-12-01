@@ -1,0 +1,36 @@
+name: Update custom standings
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Tuesdays at 16:00 UTC, after the NFL weekly scoring window.
+    - cron: "0 16 * * 2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: custom-standings-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh Sleeper standings
+        run: node scripts/update-standings.mjs
+      - name: Commit refreshed data
+        run: |
+          git add data/standings.json
+          if git diff --cached --quiet; then
+            echo "No standings changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update custom standings"
+          git push

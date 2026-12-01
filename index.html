@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Custom Sleeper fantasy football standings with Week 12 counted twice.">
+    <title>Custom Fantasy Standings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">Sleeper fantasy football</p>
+        <h1 id="league-name">Custom standings</h1>
+        <p class="rule">Week 12 counts twice: its winner gets an extra win and its loser gets an extra loss.</p>
+      </header>
+      <section class="card" aria-labelledby="table-title">
+        <div class="table-heading">
+          <h2 id="table-title">Standings</h2>
+          <p id="updated" aria-live="polite">Loading standings…</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Manager</th><th scope="col">Record</th><th scope="col">PF</th><th scope="col">Week 12</th></tr></thead>
+            <tbody id="standings"><tr><td colspan="6">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
