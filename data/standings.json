@@ -8,7 +8,7 @@
   "playoffTeams": 6,
   "doubleCountWeek": 12,
   "waiverType": "FAAB remaining",
-  "updatedAt": "2026-12-01T20:40:28.347Z",
+  "updatedAt": "2026-12-01T20:47:08.452Z",
   "standings": [
     {
       "rank": 1,
@@ -239,6 +239,88 @@
             "rosterId": 3,
             "seed": 2,
             "team": "let Maye Cook"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": "quarter-1"
+          }
+        },
+        {
+          "id": "final",
+          "round": 3,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "w": "semi-1"
+          },
+          "team2From": {
+            "w": "semi-2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom-seeded Toilet Bowl",
+      "games": [
+        {
+          "id": "quarter-1",
+          "round": 1,
+          "team1": {
+            "rosterId": 6,
+            "seed": 9,
+            "team": "Caprica Cylons"
+          },
+          "team2": {
+            "rosterId": 11,
+            "seed": 12,
+            "team": "TUTEN my own horn"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": "quarter-2",
+          "round": 1,
+          "team1": {
+            "rosterId": 2,
+            "seed": 10,
+            "team": "New Europe Unionists"
+          },
+          "team2": {
+            "rosterId": 5,
+            "seed": 11,
+            "team": "torinclark"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": "semi-1",
+          "round": 2,
+          "team1": {
+            "rosterId": 8,
+            "seed": 7,
+            "team": "Project Hail Mary"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": "quarter-2"
+          }
+        },
+        {
+          "id": "semi-2",
+          "round": 2,
+          "team1": {
+            "rosterId": 7,
+            "seed": 8,
+            "team": "Cheyenne Mtn Stargaters"
           },
           "team2": null,
           "winner": null,
