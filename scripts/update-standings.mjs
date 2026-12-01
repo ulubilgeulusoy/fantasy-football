@@ -64,14 +64,15 @@ const teamInBracket = (rosterId) => { const team = byRoster.get(rosterId); retur
 const seeded = standings.slice(0, playoffTeams).map((team) => teamInBracket(team.rosterId));
 const toiletBowlSeeds = standings.slice(playoffTeams).map((team) => teamInBracket(team.rosterId));
 const game = (id, round, team1, team2, team1From = null, team2From = null) => ({ id, round, team1, team2, winner: null, team1From, team2From });
-const customBracket = (teams) => {
+const customBracket = (teams, advancing = 'w') => {
+  const from = (id) => ({ [advancing]: id });
   if (teams.length === 2) return [game('final', 1, teams[0], teams[1])];
-  if (teams.length === 4) return [game('semi-1', 1, teams[0], teams[3]), game('semi-2', 1, teams[1], teams[2]), game('final', 2, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
-  if (teams.length === 6) return [game('quarter-1', 1, teams[2], teams[5]), game('quarter-2', 1, teams[3], teams[4]), game('semi-1', 2, teams[0], null, null, { w: 'quarter-2' }), game('semi-2', 2, teams[1], null, null, { w: 'quarter-1' }), game('final', 3, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
-  if (teams.length === 8) return [game('quarter-1', 1, teams[0], teams[7]), game('quarter-2', 1, teams[3], teams[4]), game('quarter-3', 1, teams[1], teams[6]), game('quarter-4', 1, teams[2], teams[5]), game('semi-1', 2, null, null, { w: 'quarter-1' }, { w: 'quarter-2' }), game('semi-2', 2, null, null, { w: 'quarter-3' }, { w: 'quarter-4' }), game('final', 3, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
+  if (teams.length === 4) return [game('semi-1', 1, teams[0], teams[3]), game('semi-2', 1, teams[1], teams[2]), game('final', 2, null, null, from('semi-1'), from('semi-2'))];
+  if (teams.length === 6) return [game('quarter-1', 1, teams[2], teams[5]), game('quarter-2', 1, teams[3], teams[4]), game('semi-1', 2, teams[0], null, null, from('quarter-2')), game('semi-2', 2, teams[1], null, null, from('quarter-1')), game('final', 3, null, null, from('semi-1'), from('semi-2'))];
+  if (teams.length === 8) return [game('quarter-1', 1, teams[0], teams[7]), game('quarter-2', 1, teams[3], teams[4]), game('quarter-3', 1, teams[1], teams[6]), game('quarter-4', 1, teams[2], teams[5]), game('semi-1', 2, null, null, from('quarter-1'), from('quarter-2')), game('semi-2', 2, null, null, from('quarter-3'), from('quarter-4')), game('final', 3, null, null, from('semi-1'), from('semi-2'))];
   return [];
 };
-const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [{ name: 'Custom-seeded championship bracket', games: customBracket(seeded) }, { name: 'Custom-seeded Toilet Bowl', games: customBracket(toiletBowlSeeds) }] };
+const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [{ name: 'Custom-seeded championship bracket', games: customBracket(seeded) }, { name: 'Custom-seeded Toilet Bowl', games: customBracket(toiletBowlSeeds, 'l') }] };
 await mkdir(resolve(root, 'data'), { recursive: true });
 await writeFile(output, `${JSON.stringify(payload, null, 2)}\n`);
 console.log(`Wrote ${standings.length} teams and custom-seeded playoff bracket for ${league.name}.`);
