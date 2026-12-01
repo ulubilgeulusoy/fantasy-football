@@ -62,6 +62,7 @@ standings = standings.map((team) => {
 const byRoster = new Map(standings.map((team) => [team.rosterId, team]));
 const teamInBracket = (rosterId) => { const team = byRoster.get(rosterId); return team ? { rosterId, seed: team.rank, team: team.team } : null; };
 const seeded = standings.slice(0, playoffTeams).map((team) => teamInBracket(team.rosterId));
+const toiletBowlSeeds = standings.slice(playoffTeams).map((team) => teamInBracket(team.rosterId));
 const game = (id, round, team1, team2, team1From = null, team2From = null) => ({ id, round, team1, team2, winner: null, team1From, team2From });
 const customBracket = (teams) => {
   if (teams.length === 2) return [game('final', 1, teams[0], teams[1])];
@@ -70,7 +71,7 @@ const customBracket = (teams) => {
   if (teams.length === 8) return [game('quarter-1', 1, teams[0], teams[7]), game('quarter-2', 1, teams[3], teams[4]), game('quarter-3', 1, teams[1], teams[6]), game('quarter-4', 1, teams[2], teams[5]), game('semi-1', 2, null, null, { w: 'quarter-1' }, { w: 'quarter-2' }), game('semi-2', 2, null, null, { w: 'quarter-3' }, { w: 'quarter-4' }), game('final', 3, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
   return [];
 };
-const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [{ name: 'Custom-seeded championship bracket', games: customBracket(seeded) }] };
+const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [{ name: 'Custom-seeded championship bracket', games: customBracket(seeded) }, { name: 'Custom-seeded Toilet Bowl', games: customBracket(toiletBowlSeeds) }] };
 await mkdir(resolve(root, 'data'), { recursive: true });
 await writeFile(output, `${JSON.stringify(payload, null, 2)}\n`);
 console.log(`Wrote ${standings.length} teams and custom-seeded playoff bracket for ${league.name}.`);

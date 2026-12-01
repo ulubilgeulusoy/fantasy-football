@@ -2,7 +2,7 @@
 
 Static GitHub Pages site for Sleeper league `1389751536288026624`.
 
-The table uses Sleeper's regular-season roster record, then treats the Week 12 matchup as one extra result: a Week 12 winner receives one additional win and a loser one additional loss. Ties receive neither adjustment. It also displays PF, Max PF (Sleeper potential points), PA, and either FAAB remaining or waiver priority. The site marks mathematically clinched/eliminated teams for a 14-week regular season and generates the championship bracket from those custom seeds rather than Sleeper's default seeding.
+The table uses Sleeper's regular-season roster record, then treats the Week 12 matchup as one extra result: a Week 12 winner receives one additional win and a loser one additional loss. Ties receive neither adjustment. It also displays PF, Max PF (Sleeper potential points), PA, and either FAAB remaining or waiver priority. The site marks mathematically clinched/eliminated teams for a 14-week regular season and generates both the championship and Toilet Bowl brackets from those custom seeds rather than Sleeper's default seeding.
 
 ## Updating standings
 
