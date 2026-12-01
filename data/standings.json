@@ -8,7 +8,7 @@
   "playoffTeams": 6,
   "doubleCountWeek": 12,
   "waiverType": "FAAB remaining",
-  "updatedAt": "2026-12-01T20:47:08.452Z",
+  "updatedAt": "2026-12-01T20:53:18.771Z",
   "standings": [
     {
       "rank": 1,
@@ -311,7 +311,7 @@
           "winner": null,
           "team1From": null,
           "team2From": {
-            "w": "quarter-2"
+            "l": "quarter-2"
           }
         },
         {
@@ -326,7 +326,7 @@
           "winner": null,
           "team1From": null,
           "team2From": {
-            "w": "quarter-1"
+            "l": "quarter-1"
           }
         },
         {
@@ -336,10 +336,10 @@
           "team2": null,
           "winner": null,
           "team1From": {
-            "w": "semi-1"
+            "l": "semi-1"
           },
           "team2From": {
-            "w": "semi-2"
+            "l": "semi-2"
           }
         }
       ]
