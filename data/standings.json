@@ -5,8 +5,10 @@
   "seasonType": "regular",
   "currentWeek": 12,
   "regularSeasonWeeks": 14,
+  "playoffTeams": 6,
   "doubleCountWeek": 12,
-  "updatedAt": "2026-12-01T20:17:56.080Z",
+  "waiverType": "FAAB remaining",
+  "updatedAt": "2026-12-01T20:31:25.064Z",
   "standings": [
     {
       "rank": 1,
@@ -17,7 +19,10 @@
       "losses": 3,
       "ties": 0,
       "pointsFor": 1515.04,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1643.4,
+      "pointsAgainst": 1257.62,
+      "waiver": "$27 FAAB",
+      "playoffStatus": "clinched"
     },
     {
       "rank": 2,
@@ -28,7 +33,10 @@
       "losses": 4,
       "ties": 0,
       "pointsFor": 1546.66,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1683.8,
+      "pointsAgainst": 1372.04,
+      "waiver": "$47 FAAB",
+      "playoffStatus": "clinched"
     },
     {
       "rank": 3,
@@ -39,7 +47,10 @@
       "losses": 5,
       "ties": 0,
       "pointsFor": 1586.96,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1672.96,
+      "pointsAgainst": 1369.22,
+      "waiver": "$86 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 4,
@@ -50,7 +61,10 @@
       "losses": 5,
       "ties": 0,
       "pointsFor": 1453.3,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1553.78,
+      "pointsAgainst": 1332.3,
+      "waiver": "$36 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 5,
@@ -61,7 +75,10 @@
       "losses": 6,
       "ties": 0,
       "pointsFor": 1404.6,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1551.4,
+      "pointsAgainst": 1438.2,
+      "waiver": "$145 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 6,
@@ -72,7 +89,10 @@
       "losses": 6,
       "ties": 0,
       "pointsFor": 1301.36,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1428.14,
+      "pointsAgainst": 1371.46,
+      "waiver": "$135 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 7,
@@ -83,7 +103,10 @@
       "losses": 7,
       "ties": 0,
       "pointsFor": 1344.36,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1464.86,
+      "pointsAgainst": 1318.92,
+      "waiver": "$103 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 8,
@@ -94,7 +117,10 @@
       "losses": 8,
       "ties": 0,
       "pointsFor": 1346.34,
-      "week12Adjustment": "Week 12 win counted twice"
+      "maxPointsFor": 1495.62,
+      "pointsAgainst": 1579.28,
+      "waiver": "$62 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 9,
@@ -105,7 +131,10 @@
       "losses": 8,
       "ties": 0,
       "pointsFor": 1331.84,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1529.3,
+      "pointsAgainst": 1468.9,
+      "waiver": "$88 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 10,
@@ -116,7 +145,10 @@
       "losses": 8,
       "ties": 0,
       "pointsFor": 1311.04,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1423.7,
+      "pointsAgainst": 1431.46,
+      "waiver": "$12 FAAB",
+      "playoffStatus": "alive"
     },
     {
       "rank": 11,
@@ -127,7 +159,10 @@
       "losses": 9,
       "ties": 0,
       "pointsFor": 1363.3,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1488.98,
+      "pointsAgainst": 1427.96,
+      "waiver": "$34 FAAB",
+      "playoffStatus": "eliminated"
     },
     {
       "rank": 12,
@@ -138,7 +173,228 @@
       "losses": 9,
       "ties": 0,
       "pointsFor": 1348.88,
-      "week12Adjustment": "Week 12 loss counted twice"
+      "maxPointsFor": 1450.18,
+      "pointsAgainst": 1486.32,
+      "waiver": "$88 FAAB",
+      "playoffStatus": "eliminated"
+    }
+  ],
+  "brackets": [
+    {
+      "name": "Championship bracket",
+      "games": [
+        {
+          "id": 1,
+          "round": 1,
+          "team1": {
+            "rosterId": 9,
+            "seed": 4,
+            "team": "apanders"
+          },
+          "team2": {
+            "rosterId": 10,
+            "seed": 6,
+            "team": "The eagles have landed"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": 2,
+          "round": 1,
+          "team1": {
+            "rosterId": 12,
+            "seed": 5,
+            "team": "erin24"
+          },
+          "team2": {
+            "rosterId": 3,
+            "seed": 2,
+            "team": "let Maye Cook"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": 3,
+          "round": 2,
+          "team1": {
+            "rosterId": 1,
+            "seed": 1,
+            "team": "Full Stack"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": 1
+          }
+        },
+        {
+          "id": 4,
+          "round": 2,
+          "team1": {
+            "rosterId": 4,
+            "seed": 3,
+            "team": "Freeze-Dried Fullbacks"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": 2
+          }
+        },
+        {
+          "id": 5,
+          "round": 2,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "l": 1
+          },
+          "team2From": {
+            "l": 2
+          }
+        },
+        {
+          "id": 6,
+          "round": 3,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "w": 3
+          },
+          "team2From": {
+            "w": 4
+          }
+        },
+        {
+          "id": 7,
+          "round": 3,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "l": 3
+          },
+          "team2From": {
+            "l": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consolation bracket",
+      "games": [
+        {
+          "id": 1,
+          "round": 1,
+          "team1": {
+            "rosterId": 2,
+            "seed": 10,
+            "team": "New Europe Unionists"
+          },
+          "team2": {
+            "rosterId": 6,
+            "seed": 9,
+            "team": "Caprica Cylons"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": 2,
+          "round": 1,
+          "team1": {
+            "rosterId": 8,
+            "seed": 7,
+            "team": "Project Hail Mary"
+          },
+          "team2": {
+            "rosterId": 5,
+            "seed": 11,
+            "team": "torinclark"
+          },
+          "winner": null,
+          "team1From": null,
+          "team2From": null
+        },
+        {
+          "id": 3,
+          "round": 2,
+          "team1": {
+            "rosterId": 7,
+            "seed": 8,
+            "team": "Cheyenne Mtn Stargaters"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": 1
+          }
+        },
+        {
+          "id": 4,
+          "round": 2,
+          "team1": {
+            "rosterId": 11,
+            "seed": 12,
+            "team": "TUTEN my own horn"
+          },
+          "team2": null,
+          "winner": null,
+          "team1From": null,
+          "team2From": {
+            "w": 2
+          }
+        },
+        {
+          "id": 5,
+          "round": 2,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "l": 1
+          },
+          "team2From": {
+            "l": 2
+          }
+        },
+        {
+          "id": 6,
+          "round": 3,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "w": 3
+          },
+          "team2From": {
+            "w": 4
+          }
+        },
+        {
+          "id": 7,
+          "round": 3,
+          "team1": null,
+          "team2": null,
+          "winner": null,
+          "team1From": {
+            "l": 3
+          },
+          "team2From": {
+            "l": 4
+          }
+        }
+      ]
     }
   ]
 }
