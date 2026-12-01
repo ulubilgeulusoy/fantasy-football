@@ -11,13 +11,11 @@ const api = (path) => fetch(`https://api.sleeper.app/v1${path}`).then(async (res
   if (!response.ok) throw new Error(`Sleeper API ${response.status}: ${path}`);
   return response.json();
 });
-const optionalApi = async (path) => { try { return await api(path); } catch { return []; } };
-
 let previous = null;
 try { previous = JSON.parse(await readFile(output, 'utf8')); } catch { /* First update. */ }
-const [league, users, rosters, weekMatchups, winnersBracket, losersBracket] = await Promise.all([
+const [league, users, rosters, weekMatchups] = await Promise.all([
   api(`/league/${leagueId}`), api(`/league/${leagueId}/users`), api(`/league/${leagueId}/rosters`),
-  api(`/league/${leagueId}/matchups/${doubleCountWeek}`), optionalApi(`/league/${leagueId}/winners_bracket`), optionalApi(`/league/${leagueId}/losers_bracket`),
+  api(`/league/${leagueId}/matchups/${doubleCountWeek}`),
 ]);
 
 const currentWeek = Number(league.settings?.leg || 0);
@@ -63,8 +61,16 @@ standings = standings.map((team) => {
 });
 const byRoster = new Map(standings.map((team) => [team.rosterId, team]));
 const teamInBracket = (rosterId) => { const team = byRoster.get(rosterId); return team ? { rosterId, seed: team.rank, team: team.team } : null; };
-const normalizeBracket = (name, games) => ({ name, games: (games ?? []).map((game) => ({ id: game.m, round: game.r, team1: teamInBracket(game.t1), team2: teamInBracket(game.t2), winner: game.w ?? null, team1From: game.t1_from ?? null, team2From: game.t2_from ?? null })) });
-const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [normalizeBracket('Championship bracket', winnersBracket), normalizeBracket('Consolation bracket', losersBracket)] };
+const seeded = standings.slice(0, playoffTeams).map((team) => teamInBracket(team.rosterId));
+const game = (id, round, team1, team2, team1From = null, team2From = null) => ({ id, round, team1, team2, winner: null, team1From, team2From });
+const customBracket = (teams) => {
+  if (teams.length === 2) return [game('final', 1, teams[0], teams[1])];
+  if (teams.length === 4) return [game('semi-1', 1, teams[0], teams[3]), game('semi-2', 1, teams[1], teams[2]), game('final', 2, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
+  if (teams.length === 6) return [game('quarter-1', 1, teams[2], teams[5]), game('quarter-2', 1, teams[3], teams[4]), game('semi-1', 2, teams[0], null, null, { w: 'quarter-2' }), game('semi-2', 2, teams[1], null, null, { w: 'quarter-1' }), game('final', 3, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
+  if (teams.length === 8) return [game('quarter-1', 1, teams[0], teams[7]), game('quarter-2', 1, teams[3], teams[4]), game('quarter-3', 1, teams[1], teams[6]), game('quarter-4', 1, teams[2], teams[5]), game('semi-1', 2, null, null, { w: 'quarter-1' }, { w: 'quarter-2' }), game('semi-2', 2, null, null, { w: 'quarter-3' }, { w: 'quarter-4' }), game('final', 3, null, null, { w: 'semi-1' }, { w: 'semi-2' })];
+  return [];
+};
+const payload = { leagueId, leagueName: league.name, season: league.season, seasonType: league.season_type, currentWeek: currentWeek || null, regularSeasonWeeks, playoffTeams, doubleCountWeek, waiverType: Number(league.settings?.waiver_budget ?? 0) > 0 ? 'FAAB remaining' : 'Waiver priority', updatedAt: new Date().toISOString(), standings, brackets: [{ name: 'Custom-seeded championship bracket', games: customBracket(seeded) }] };
 await mkdir(resolve(root, 'data'), { recursive: true });
 await writeFile(output, `${JSON.stringify(payload, null, 2)}\n`);
-console.log(`Wrote ${standings.length} teams and current playoff brackets for ${league.name}.`);
+console.log(`Wrote ${standings.length} teams and custom-seeded playoff bracket for ${league.name}.`);
